@@ -283,9 +283,9 @@ dummy_names <- function(x) {
 #' @export
 priors <- function(x) {
   # Check the class of 'x' to return early if 'spdesign'
-  if ("spdesign" %in% class(x)) {
+  if (inherits(x, "spdesign")) {
     return(
-      x[["priors"]]
+      x[["prior_values"]]
     )
   }
 
